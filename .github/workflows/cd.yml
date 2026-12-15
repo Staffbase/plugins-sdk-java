@@ -18,7 +18,7 @@ jobs:
     - name: Install Java and Maven
       uses: actions/setup-java@b843ebf9b913146b38da2eaa7aeddf76074ae1ad # v6.1.0
       with:
-        java-version: '8'
+        java-version: '11'
         distribution: 'temurin'
 
     - name: Release Maven package
