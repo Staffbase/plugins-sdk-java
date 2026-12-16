@@ -14,8 +14,6 @@ package com.staffbase.plugins.sdk.sso;
 import static org.junit.Assert.assertTrue;
 import static org.junit.Assert.fail;
 import static org.junit.Assert.assertEquals;
-import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.when;
 
 import java.util.List;
 import java.util.Locale;
@@ -70,28 +68,28 @@ public class SSODataTest {
   @Test
   public void createWithJwtClaims() throws MalformedClaimException {
 
-    final JwtClaims claims = mock(JwtClaims.class);
+    final JwtClaims claims = new JwtClaims();
 
-    when(claims.getClaimValue(SSOData.KEY_INSTANCE_ID, String.class)).thenReturn(DATA_INSTANCE_ID);
-    when(claims.getClaimValue(SSOData.KEY_SESSION_ID, String.class)).thenReturn(DATA_SESSION_ID);
-    when(claims.getClaimValue(SSOData.KEY_USER_ID, String.class)).thenReturn(DATA_USER_ID);
-    when(claims.getClaimValue(SSOData.KEY_USER_EXTERNAL_ID, String.class)).thenReturn(DATA_USER_EXTERNAL_ID);
-    when(claims.getClaimValue(SSOData.KEY_USER_USERNAME, String.class)).thenReturn(DATA_USER_USERNAME);
-    when(claims.getClaimValue(SSOData.KEY_USER_PRIMARY_EMAIL_ADDRESS, String.class)).thenReturn(DATA_USER_PRIMARY_EMAIL_ADDRESS);
-    when(claims.getClaimValue(SSOData.KEY_USER_FIRST_NAME, String.class)).thenReturn(DATA_USER_FIRST_NAME);
-    when(claims.getClaimValue(SSOData.KEY_USER_LAST_NAME, String.class)).thenReturn(DATA_USER_LAST_NAME);
-    when(claims.getClaimValue(SSOData.KEY_USER_ROLE, String.class)).thenReturn(DATA_USER_ROLE);
-    when(claims.getClaimValue(SSOData.KEY_USER_LOCALE, String.class)).thenReturn(DATA_USER_LOCALE);
-    when(claims.getClaimValue(SSOData.KEY_ISSUER, String.class)).thenReturn(DATA_ISSUER);
-    when(claims.getClaimValue(SSOData.KEY_AUDIENCE, String.class)).thenReturn(DATA_AUDIENCE);
-    when(claims.getClaimValue(SSOData.KEY_INSTANCE_NAME, String.class)).thenReturn(DATA_INSTANCE_NAME);
-    when(claims.getClaimValue(SSOData.KEY_USER_FULL_NAME, String.class)).thenReturn(DATA_USER_FULL_NAME);
-    when(claims.getClaimValue(SSOData.KEY_ENTITY_TYPE, String.class)).thenReturn(DATA_ENTITY_TYPE);
-    when(claims.getClaimValue(SSOData.KEY_THEME_TEXT_COLOR, String.class)).thenReturn(DATA_THEME_TEXT_COLOR);
-    when(claims.getClaimValue(SSOData.KEY_THEME_BACKGROUND_COLOR, String.class)).thenReturn(DATA_THEME_BACKGROUND_COLOR);
-    when(claims.getClaimValue(SSOData.KEY_TAGS, List.class)).thenReturn(DATA_TAGS);
-    when(claims.getClaimValue(SSOData.KEY_BRANCH_ID, String.class)).thenReturn(DATA_BRANCH_ID);
-    when(claims.getClaimValue(SSOData.KEY_BRANCH_SLUG, String.class)).thenReturn(DATA_BRANCH_SLUG);
+    claims.setClaim(SSOData.KEY_INSTANCE_ID, DATA_INSTANCE_ID);
+    claims.setClaim(SSOData.KEY_SESSION_ID, DATA_SESSION_ID);
+    claims.setClaim(SSOData.KEY_USER_ID, DATA_USER_ID);
+    claims.setClaim(SSOData.KEY_USER_EXTERNAL_ID, DATA_USER_EXTERNAL_ID);
+    claims.setClaim(SSOData.KEY_USER_USERNAME, DATA_USER_USERNAME);
+    claims.setClaim(SSOData.KEY_USER_PRIMARY_EMAIL_ADDRESS, DATA_USER_PRIMARY_EMAIL_ADDRESS);
+    claims.setClaim(SSOData.KEY_USER_FIRST_NAME, DATA_USER_FIRST_NAME);
+    claims.setClaim(SSOData.KEY_USER_LAST_NAME, DATA_USER_LAST_NAME);
+    claims.setClaim(SSOData.KEY_USER_ROLE, DATA_USER_ROLE);
+    claims.setClaim(SSOData.KEY_USER_LOCALE, DATA_USER_LOCALE);
+    claims.setClaim(SSOData.KEY_ISSUER, DATA_ISSUER);
+    claims.setClaim(SSOData.KEY_AUDIENCE, DATA_AUDIENCE);
+    claims.setClaim(SSOData.KEY_INSTANCE_NAME, DATA_INSTANCE_NAME);
+    claims.setClaim(SSOData.KEY_USER_FULL_NAME, DATA_USER_FULL_NAME);
+    claims.setClaim(SSOData.KEY_ENTITY_TYPE, DATA_ENTITY_TYPE);
+    claims.setClaim(SSOData.KEY_THEME_TEXT_COLOR, DATA_THEME_TEXT_COLOR);
+    claims.setClaim(SSOData.KEY_THEME_BACKGROUND_COLOR, DATA_THEME_BACKGROUND_COLOR);
+    claims.setClaim(SSOData.KEY_TAGS, DATA_TAGS);
+    claims.setClaim(SSOData.KEY_BRANCH_ID, DATA_BRANCH_ID);
+    claims.setClaim(SSOData.KEY_BRANCH_SLUG, DATA_BRANCH_SLUG);
 
     final SSOData ssoData = new SSOData(claims);
 
@@ -129,10 +127,10 @@ public class SSODataTest {
   @Test
   public void testWithDeleteJWTClaims() throws MalformedClaimException {
 
-    final JwtClaims claims = mock(JwtClaims.class);
+    final JwtClaims claims = new JwtClaims();
 
-    when(claims.getClaimValue(SSOData.KEY_INSTANCE_ID, String.class)).thenReturn(DATA_INSTANCE_ID);
-    when(claims.getClaimValue(SSOData.KEY_USER_ID, String.class)).thenReturn(REMOTE_CALL_DELETE);
+    claims.setClaim(SSOData.KEY_INSTANCE_ID, DATA_INSTANCE_ID);
+    claims.setClaim(SSOData.KEY_USER_ID, REMOTE_CALL_DELETE);
 
     final SSOData ssoData = new SSOData(claims);
     assertTrue(ssoData.isDeleteInstanceCall());
